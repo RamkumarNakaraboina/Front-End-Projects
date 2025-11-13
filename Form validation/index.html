@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation with Regex</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            display: block;
+            margin: 8px 0 15px 0;
+            padding: 10px;
+            width: 100%;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #6a5acd;
+            box-shadow: 0px 0px 8px rgba(106, 90, 205, 0.6);
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #6a5acd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #483d8b;
+        }
+
+        /* ✅ success effect */
+        input.success {
+            border-color: green;
+        }
+
+        /* ❌ error effect */
+        input.error-border {
+            border-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        <form id="myForm">
+            <label>Full Name:</label>
+            <input type="text" id="name" placeholder="Enter Name">
+            <div class="error" id="nameError"></div>
+
+            <label>Email:</label>
+            <input type="text" id="email" placeholder="Enter Email">
+            <div class="error" id="emailError"></div>
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter Password">
+            <div class="error" id="passError"></div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("myForm");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let name = document.getElementById("name");
+            let email = document.getElementById("email");
+            let password = document.getElementById("password");
+
+            let nameRegex = /^[A-Z][a-z]{2,}$/;
+            let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+            let passRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+            let isValid = true;
+
+            // Name Validation
+            if (!nameRegex.test(name.value)) {
+                document.getElementById("nameError").innerText = "Name must start with uppercase & be at least 3 letters.";
+                name.classList.add("error-border");
+                isValid = false;
+            } else {
+                document.getElementById("nameError").innerText = "";
+                name.classList.remove("error-border");
+                name.classList.add("success");
+            }
+
+            // Email Validation
+            if (!emailRegex.test(email.value)) {
+                document.getElementById("emailError").innerText = "Enter a valid email.";
+                email.classList.add("error-border");
+                isValid = false;
+            } else {
+                document.getElementById("emailError").innerText = "";
+                email.classList.remove("error-border");
+                email.classList.add("success");
+            }
+
+            // Password Validation
+            if (!passRegex.test(password.value)) {
+                document.getElementById("passError").innerText = "Password must be 6+ chars, 1 uppercase, 1 number.";
+                password.classList.add("error-border");
+                isValid = false;
+            } else {
+                document.getElementById("passError").innerText = "";
+                password.classList.remove("error-border");
+                password.classList.add("success");
+            }
+
+            if (isValid) {
+                alert("🎉 Form submitted successfully!");
+            }
+        })
+    </script>
+</body>
+
+</html>
